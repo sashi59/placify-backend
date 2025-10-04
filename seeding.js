@@ -6,6 +6,7 @@ const Company = require('./models/Company');
 const JobPosting = require('./models/JobPosting');
 const Admin = require('./models/Admin');
 const Round = require('./models/Round');
+const Experience = require('./models/Experience');
 
 // Load env variables
 dotenv.config();
@@ -293,6 +294,46 @@ const seedData = async () => {
         date: new Date('2023-11-20'),
       },
     ]);
+
+    // Add experiences to your seedData.js
+const experiences = await Experience.create([
+  {
+    experienceId: 'EXP001',
+    userId: students[0]._id,
+    companyId: companies[0]._id,
+    jobId: jobs[0]._id,
+    roundType: 'Technical',
+    questions: [
+      "Reverse a linked list",
+      "Find the longest palindromic substring",
+      "Design a URL shortening service"
+    ],
+    topics: ['Data Structures', 'Algorithms', 'System Design'],
+    difficulty: 'Medium',
+    rating: 4,
+    feedback: 'The interviewers were very helpful. Focus on problem-solving approach.',
+    upvotes: 15,
+    downvotes: 2,
+  },
+  {
+    experienceId: 'EXP002',
+    userId: students[1]._id,
+    companyId: companies[0]._id,
+    jobId: jobs[0]._id,
+    roundType: 'HR',
+    questions: [
+      "Tell me about yourself",
+      "Why do you want to join our company?",
+      "What are your strengths and weaknesses?"
+    ],
+    topics: ['Behavioral', 'Communication', 'Career Goals'],
+    difficulty: 'Easy',
+    rating: 5,
+    feedback: 'Very friendly HR round. They value cultural fit.',
+    upvotes: 8,
+    downvotes: 1,
+  }
+]);
 
     console.log('Data imported successfully!');
     process.exit();

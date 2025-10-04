@@ -32,14 +32,39 @@ const companySchema = new mongoose.Schema({
     type: String,
     default: '',
   },
+  // New fields for company trends and analytics
   description: {
     type: String,
     default: '',
+  },
+  hiringProcess: {
+    type: String,
+    default: '',
+  },
+  focusTopics: [{
+    type: String,
+  }],
+  avgPackage: {
+    type: String,
+    default: '',
+  },
+  trendData: {
+    type: Number,
+    default: 0,
   },
   jobsPosted: [{
     type: mongoose.Schema.Types.ObjectId,
     ref: 'JobPosting',
   }],
+  placedStudents: [{
+    studentId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Student'
+    },
+    jobRole: String,
+    package: String,
+    year: Number
+  }]
 }, {
   timestamps: true,
 });

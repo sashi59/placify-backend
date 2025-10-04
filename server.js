@@ -20,6 +20,8 @@ app.use('/auth', require('./routes/authRoutes'));
 app.use('/students', require('./routes/studentRoutes'));
 app.use('/companies', require('./routes/companyRoutes'));
 app.use('/jobs', require('./routes/jobRoutes'))
+app.use('/experiences', require('./routes/experienceRoutes'))
+
 app.use('/admin', require('./routes/adminRoutes'));
 app.use('/rounds', require('./routes/roundRoutes'));
 

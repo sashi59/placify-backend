@@ -6,6 +6,7 @@ const { sendEmail, applicationSubmittedTemplate } = require('../utils/emailServi
 // Get student profile
 const getStudentProfile = async (req, res) => {
   try {
+    console.log("User id :", req.params.id);
     const student = await Student.findById(req.params.id)
       .populate('placementsApplied', 'title companyId')
       .populate('placementsSelected', 'title companyId');
